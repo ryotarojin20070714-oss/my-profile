@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>BMI</title>
+</head>
+
+<body class="min-h-screen w-full flex justify-center items-center">
+    <div class="bg-gray-300 rounded p-6 space-y-4">
+        <label>身長(cm)</label>
+        <input id="height" type="number" class="w-full border border-black rounded py-2" /><br />
+        <label>体重（kg）</label>
+        <input id="weight" type="number" class="w-full border border-black rounded py-2" />
+        <button class="bg-black text-white md-auto w-full px-3 rounded">
+            計測
+        </button>
+        <div class="font-bold">BMI</div>
+        <div id="result" class="text-lg font-bold"></div>
+    </div>
+
+    <script>
+        const button = document.querySelector("button");
+
+        button.addEventListener("click", () => {
+            const height = Number(document.querySelector("#height").value);
+            const weight = Number(document.querySelector("#weight").value);
+            const result = document.querySelector("#result");
+
+            if (height <= 0 || weight <= 0) {
+                result.textContent = "ちゃんと入力してよ";
+            } else {
+                const bmi = weight / Math.pow(height / 100, 2);
+                console.log(bmi);
+
+                if (bmi < 18.5) {
+                    result.textContent = "やせ型";
+                } else if (bmi < 25) {
+                    result.textContent = "標準";
+                } else {
+                    result.textContent = "肥満";
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
