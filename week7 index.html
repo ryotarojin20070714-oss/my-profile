@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>todo-list</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex justify-center items-center bg-red-300">
+  <div class="space-y-5 p-6 rounded-2xl bg-white">
+    <h1 class="text-2xl font-bold">TODOリスト</h1>
+    <input type="text" placeholder="todoを入力" class="border boder-gray-500 rounded-lg p-4 w-64">
+    <button id="addBtm" class="bg-black text-white font-bold rounded-lg p-4">追加</button>
+    <ul id="todoL"></ul>
+  </div>
+
+  <script>
+    const todo = document.querySelector("input")
+    const addB = document.querySelector("#addBtm")
+    const list = document.querySelector("#todoL")
+
+    addB.addEventListener("click", () => {
+      console.log("on")
+
+      const todoV = todo.value;
+
+      if (todoV === "") {
+        return
+      } else {
+        const task = document.createElement("li")
+        task.className = "border border-gray-400  text-lg flex justify-between"
+
+        const text = document.createElement("span")
+        text.className = "p-3"
+        text.textContent = todoV;
+
+        const div = document.createElement("div")
+
+        const del = document.createElement("button")
+        del.className = "border border-gray-400 bg-red-500 text-white font-bold p-3"
+        del.textContent = "削除"
+        
+
+        const done = document.createElement("button")
+        done.className = "border border-gray-400 bg-black text-white font-bold p-3"
+        done.textContent = "完了"
+        done.addEventListener("click", () => {
+          console.log("ON")
+          text.classList.toggle("line-through")
+        })
+
+        task.appendChild(text)
+        div.appendChild(del)
+        div.appendChild(done)
+        task.appendChild(div)
+        list.appendChild(task)
+
+        del.addEventListener("click", () => {
+          task.remove();
+        })
+
+        todo.value=""
+      }
+
+    })
+
+
+  </script>
+</body>
+
+</html>
